@@ -121,7 +121,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acf5f3c0c88ec3241abaa4799fde0022, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ogParent: {fileID: 0}
   target: {fileID: 0}
   life: 0
   damage: 2
-  speed: 10
+  speed: 15
+  attackPlayer: 0

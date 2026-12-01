@@ -217,7 +217,7 @@ MonoBehaviour:
   currentTarget: {fileID: 0}
   health: 10
   damage: 1
-  speed: 5
+  speed: 7
   attackRange: 5
   canMove: 1
   canAttack: 0
@@ -225,7 +225,7 @@ MonoBehaviour:
   attackTimer: 0
   attackCooldown: 2
   composterValue: 0.5
-  resources: 010000000100000001000000
+  resources: 010000000000000001000000
   money: 3
   range: 15
   goodLayer:

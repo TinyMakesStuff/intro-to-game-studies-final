@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: plant
   cost: 01000000
-  health: 10
+  health: 15
