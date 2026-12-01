@@ -24,6 +24,7 @@ public class GameData : MonoBehaviour
     public List<int> plantCount;
 
     public PlayerMovement player;
+    public string season;
 
     private void Awake()
     {

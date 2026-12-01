@@ -66,7 +66,7 @@ public class ComposterLogic : MonoBehaviour
         {
             foreach(GameObject cur in plants)
             {
-                if(cur.gameObject.tag == "attackPlant")
+                if(cur != null && cur.gameObject.tag == "attackPlant")
                 {
                     cur.gameObject.GetComponent<AttackPlantLogic>().effect += toAdd;
                     cur.gameObject.GetComponent<AttackPlantLogic>().newValue(toAdd);
