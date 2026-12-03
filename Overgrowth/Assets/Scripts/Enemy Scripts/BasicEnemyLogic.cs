@@ -13,11 +13,13 @@ public class BasicEnemyLogic : MonoBehaviour
     public Transform currentTarget;
     public int health;
     public int damage;
-    public int speed;
+    public float speed;
+    public float maxSpeed;
     public int attackRange;
     public bool canMove = true;
     public bool canAttack;
     public bool shoots;
+    public bool initialFlip;
     public float attackTimer;
     public float attackCooldown;
     public float composterValue;
@@ -78,10 +80,10 @@ public class BasicEnemyLogic : MonoBehaviour
 
             if(player.transform.position.x > transform.position.x)
             {
-                spriteRenderer.flipX = true;
+                spriteRenderer.flipX = !initialFlip;
             } else
             {
-                spriteRenderer.flipX = false;
+                spriteRenderer.flipX = initialFlip;
             }
         }
     }
