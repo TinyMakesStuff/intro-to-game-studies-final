@@ -48,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
     {
         GameData.Instance.startGame();
         // GameData.Instance.addPlant(0, placeables[2].GetComponent<PlaceableWrapper>().plantData);
-        // GameData.Instance.addPlant(1, placeables[3].GetComponent<PlaceableWrapper>().plantData);
+        GameData.Instance.addPlant(1, placeables[3].GetComponent<PlaceableWrapper>().plantData);
         RoundManager.Instance.startRound();
         updateInventory();
         updateColors();

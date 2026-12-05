@@ -6119,7 +6119,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e9e323ba529270d418c67825221a5bd2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ec0f683f9d32c55419b57fef15c39692, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10243,28 +10243,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606372981}
   m_Mesh: {fileID: 289301614986012343, guid: 15773f356055448458ae6e605cea6c91, type: 3}
---- !u!1 &1614431531 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5582777727238345706, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-  m_PrefabInstance: {fileID: 1697920787}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1614431532
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1614431531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b290a4d7063c364cafe292783504d5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentEnemies: []
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  range: 15
 --- !u!1 &1639295307
 GameObject:
   m_ObjectHideFlags: 0
@@ -10527,66 +10505,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: {fileID: 110289959}
---- !u!1001 &1697920787
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -26.955818
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -12.953581
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797699080370887295, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5582777727238345706, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      propertyPath: m_Name
-      value: FrostBloom
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5582777727238345706, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1614431532}
-  m_SourcePrefab: {fileID: 100100000, guid: 61ccbd0a66d1303438191432e29fba8a, type: 3}
 --- !u!1 &1703354478
 GameObject:
   m_ObjectHideFlags: 0
@@ -16612,4 +16530,3 @@ SceneRoots:
   - {fileID: 232529280}
   - {fileID: 8888181249146851051}
   - {fileID: 252122631}
-  - {fileID: 1697920787}

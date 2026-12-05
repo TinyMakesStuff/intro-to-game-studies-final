@@ -6,6 +6,7 @@ public class PlaceableWrapper : MonoBehaviour
     public PlantData plantData;
     public int health;
     public bool hasThorns;
+    public int cactusCount;
 
     public void Start()
     {
