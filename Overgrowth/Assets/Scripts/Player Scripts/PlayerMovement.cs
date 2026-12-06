@@ -195,9 +195,16 @@ public class PlayerMovement : MonoBehaviour
     public void updateInventory()
     {
         // TODO: Fix this as UI changes
-        inventoryText[0].text = "Wood - " + GameData.Instance.resources[0];
-        inventoryText[1].text = "Thornes - " + GameData.Instance.resources[2];
-        inventoryText[2].text = "Petals - " + GameData.Instance.resources[1];
+
+        // wood
+        inventoryText[0].text = "" + GameData.Instance.resources[0];
+
+        // thornes
+        inventoryText[1].text = "" + GameData.Instance.resources[2];
+
+        // petals
+        inventoryText[2].text = "" + GameData.Instance.resources[1];
+        
         inventoryText[3].text = "- " + GameData.Instance.plantCount[0];
         inventoryText[4].text = "- " + GameData.Instance.plantCount[1];
     }
