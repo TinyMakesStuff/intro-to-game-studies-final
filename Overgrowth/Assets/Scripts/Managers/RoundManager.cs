@@ -72,7 +72,7 @@ public class RoundManager : MonoBehaviour
     public void goToShop()
     {
         shopPanel.SetActive(true);
-        inventoryPanel.SetActive(false);
+        // inventoryPanel.SetActive(false);
 
         playerMovement.canBuild = false;
         playerMovement.canMove = false;
@@ -180,7 +180,7 @@ public class RoundManager : MonoBehaviour
         playerMovement.canBuild = true;
         playerMovement.canMove = true;
         shopPanel.SetActive(false);
-        inventoryPanel.SetActive(true);
+        // inventoryPanel.SetActive(true);
         startRound();
     }
 

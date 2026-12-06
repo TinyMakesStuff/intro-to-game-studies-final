@@ -120,7 +120,7 @@ public class PlayerMovement : MonoBehaviour
             SceneManager.LoadScene(0);
         }
 
-        healthText.text = "Health: " + health;
+        // healthText.text = "Health: " + health;
         healthBar.value = ((float)health)/50;
     }
 
@@ -199,14 +199,17 @@ public class PlayerMovement : MonoBehaviour
         // wood
         inventoryText[0].text = "" + GameData.Instance.resources[0];
 
-        // thornes
-        inventoryText[1].text = "" + GameData.Instance.resources[2];
-
         // petals
-        inventoryText[2].text = "" + GameData.Instance.resources[1];
-        
-        inventoryText[3].text = "- " + GameData.Instance.plantCount[0];
-        inventoryText[4].text = "- " + GameData.Instance.plantCount[1];
+        inventoryText[1].text = "" + GameData.Instance.resources[1];
+
+        // thorns
+        inventoryText[2].text = "" + GameData.Instance.resources[2];
+
+        inventoryText[3].text = "" + GameData.Instance.plantCount[0];
+        inventoryText[4].text = "" + GameData.Instance.plantCount[1];
+        inventoryText[5].text = "" + GameData.Instance.plantCount[2];
+
+        inventoryText[6].text = "" + GameData.Instance.money;
     }
 
     void place()
