@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TitleScreenCamera : MonoBehaviour
 {
@@ -33,6 +34,11 @@ public class TitleScreenCamera : MonoBehaviour
         startGameScreenPanel.SetActive(false);
         setCamera(0);
         StartCoroutine(waitTitleScreen());
+    }
+
+    public void startEasy()
+    {
+        SceneManager.LoadScene("SampleScene");
     }
 
     public void setCamera(int index)
