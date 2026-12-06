@@ -78,7 +78,7 @@ public class BasicEnemyLogic : MonoBehaviour
                 }
             }
 
-            if(player.transform.position.x > transform.position.x)
+            if(currentTarget.transform.position.x > transform.position.x)
             {
                 spriteRenderer.flipX = !initialFlip;
             } else
@@ -111,12 +111,22 @@ public class BasicEnemyLogic : MonoBehaviour
 
             if(currentTarget.gameObject.GetComponent<PlaceableWrapper>().health <= 0)
             {
-                if(currentTarget.tag != "composter")
-                {
-                    Destroy(currentTarget.gameObject);    
-                } else
+                if (currentTarget.tag == "composter")
                 {
                     currentTarget.GetComponent<ComposterLogic>().revert();
+                } else if(currentTarget.tag == "attackPlant")
+                {
+                    currentTarget.GetComponent<AttackPlantLogic>().revert();
+                } else if(currentTarget.tag == "cactus")
+                {
+                    currentTarget.GetComponent<CactusLogic>().revert();
+                } else if(currentTarget.tag == "frostBloom")
+                {
+                    currentTarget.GetComponent<FrostBloomLogic>().revert();
+                }
+                else
+                {
+                    Destroy(currentTarget.gameObject);
                 }
             }
 

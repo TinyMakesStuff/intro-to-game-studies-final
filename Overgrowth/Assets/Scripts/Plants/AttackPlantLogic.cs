@@ -38,7 +38,8 @@ public class AttackPlantLogic : MonoBehaviour
 
                 if(pw.health <= 0)
                 {
-                    Destroy(gameObject);
+                    // Destroy(gameObject);
+                    revert();
                 }
             }
         }
@@ -89,5 +90,24 @@ public class AttackPlantLogic : MonoBehaviour
         {
             currentCollisions.Remove(col.gameObject);
         }
+    }
+
+    public void revert()
+    {
+        for(int i = 0; i < currentCollisions.Count; i++)
+        {
+            if(currentCollisions[i] != null)
+            {
+                if(currentCollisions[i].gameObject.tag == "player")
+                {
+                    currentCollisions[i].gameObject.GetComponent<PlayerMovement>().damage -= effect;
+                } else
+                {
+                    currentCollisions[i].gameObject.GetComponent<GunTurretLogic>().damage -= effect;
+                }
+            }
+        }
+
+        Destroy(gameObject);
     }
 }

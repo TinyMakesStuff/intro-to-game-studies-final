@@ -107,6 +107,7 @@ MonoBehaviour:
   plantData: {fileID: 11400000, guid: 71dacc862c052f744a07059808e3a9ae, type: 2}
   health: 10
   hasThorns: 1
+  cactusCount: 0
 --- !u!54 &7858506033300669445
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -172,6 +173,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   bulletRadius: 0.1
+  currentCollisions: []
 --- !u!1 &6710304609850088072
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,7 +202,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.07, y: 0.25, z: -1.1}
-  m_LocalScale: {x: 3.8104658, y: 3.8865924, z: 1.3585607}
+  m_LocalScale: {x: 1.7896615, y: 1.8254158, z: 0.6380752}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2797699080370887295}
@@ -249,7 +251,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: e9e323ba529270d418c67825221a5bd2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3ba7c1d8b98cfc24c83a0ac7869803fa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -270,7 +272,7 @@ Animator:
   m_GameObject: {fileID: 6710304609850088072}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ad5fff211c197e44483ad33f115c522e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

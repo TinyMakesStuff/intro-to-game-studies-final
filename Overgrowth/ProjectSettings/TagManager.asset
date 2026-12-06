@@ -12,6 +12,8 @@ TagManager:
   - composter
   - attackPlant
   - cactus
+  - frostBloom
+  - fence
   layers:
   - Default
   - TransparentFX

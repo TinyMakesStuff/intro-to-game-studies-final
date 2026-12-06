@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 249732443136925600}
   - component: {fileID: 7858506033300669445}
   - component: {fileID: 6206440199038338673}
+  - component: {fileID: 4158976758589987073}
   m_Layer: 7
   m_Name: FrostBloom
-  m_TagString: attackPlant
+  m_TagString: frostBloom
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -106,6 +107,7 @@ MonoBehaviour:
   plantData: {fileID: 11400000, guid: e4daed17d23edbf4188b7475ae19a42f, type: 2}
   health: 0
   hasThorns: 0
+  cactusCount: 0
 --- !u!54 &7858506033300669445
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -154,6 +156,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 48.71625, y: 58.59125, z: 10.000003}
   m_Center: {x: 0.34841657, y: 0.021706188, z: -2.0509897e-17}
+--- !u!114 &4158976758589987073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5582777727238345706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b290a4d7063c364cafe292783504d5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentEnemies: []
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  range: 15
+  bulletRadius: 0.1
+  bulletLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  pw: {fileID: 0}
 --- !u!1 &6710304609850088072
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,7 +206,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.01, y: 0.25, z: -0.15}
-  m_LocalScale: {x: 1.3585613, y: 1.3585607, z: 1.3585607}
+  m_LocalScale: {x: 1.7908554, y: 1.7908547, z: 1.7908547}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2797699080370887295}
