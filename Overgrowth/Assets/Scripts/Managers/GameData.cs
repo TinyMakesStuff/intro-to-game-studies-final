@@ -25,7 +25,7 @@ public class GameData : MonoBehaviour
 
     public PlayerMovement player;
     public string season;
-
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)

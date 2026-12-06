@@ -1,0 +1,207 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ModularEnemyLogic : MonoBehaviour
+{
+    // Variables
+
+    // Player variables
+    public PlayerMovement pm;
+    public GameObject player;
+
+    // Enemy specific variables
+    public Transform currentTarget;
+    public int health;
+    public int damage;
+    public float speed;
+    public float maxSpeed;
+    public int attackRange;
+    public bool canMove = true;
+    public bool canAttack;
+    public bool shoots;
+    public bool initialFlip;
+    public float attackTimer;
+    public float attackCooldown;
+    public float composterValue;
+
+    public List<int> resources;
+    public int money;
+
+    public int range;
+    public LayerMask goodLayer;
+    public SpriteRenderer spriteRenderer;
+    public GameObject bullet;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        player = GameObject.Find("PlayerSprite");
+        currentTarget = player.transform;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (canMove)
+        {
+            attackTimer -= Time.deltaTime;
+
+            Transform newTarget = getNewTarget();
+            if (newTarget == null)
+            {
+                currentTarget = player.transform;
+            }
+            else
+            {
+                currentTarget = newTarget;
+            }
+
+            float curDistance = Vector3.Distance(transform.position, currentTarget.position);
+
+            if (curDistance > attackRange)
+            {
+                float py = transform.position.y;
+                transform.position = Vector3.MoveTowards(transform.position, currentTarget.position, speed * Time.deltaTime);
+                transform.position = new Vector3(transform.position.x, py, transform.position.z);
+            }
+            else
+            {
+                if (attackTimer <= 0)
+                {
+                    if (!shoots)
+                    {
+                        attack();
+                    }
+                    else
+                    {
+                        shoot();
+                    }
+
+                    attackTimer = attackCooldown;
+                }
+            }
+
+            if (player.transform.position.x > transform.position.x)
+            {
+                spriteRenderer.flipX = !initialFlip;
+            }
+            else
+            {
+                spriteRenderer.flipX = initialFlip;
+            }
+        }
+    }
+
+    void attack()
+    {
+        if (currentTarget.tag == "player")
+        {
+            player.GetComponent<PlayerMovement>().health -= damage;
+
+            if (player.GetComponent<PlayerMovement>().hasThorns)
+            {
+                health -= damage;
+
+                checkForDeath();
+            }
+        }
+        else
+        {
+            currentTarget.gameObject.GetComponent<PlaceableWrapper>().health -= damage;
+
+            if (currentTarget.GetComponent<PlaceableWrapper>().hasThorns)
+            {
+                health -= damage;
+            }
+
+            if (currentTarget.gameObject.GetComponent<PlaceableWrapper>().health <= 0)
+            {
+                if (currentTarget.tag != "composter")
+                {
+                    Destroy(currentTarget.gameObject);
+                }
+                else
+                {
+                    currentTarget.GetComponent<ComposterLogic>().revert();
+                }
+            }
+
+            checkForDeath();
+        }
+    }
+
+    void shoot()
+    {
+        Debug.Log("Shoot");
+        GameObject newBullet = Instantiate(bullet);
+        newBullet.transform.position = transform.position;
+
+        newBullet.GetComponent<BulletMove>().target = currentTarget;
+        newBullet.GetComponent<BulletMove>().life = 1f;
+        newBullet.GetComponent<BulletMove>().damage = damage;
+        newBullet.GetComponent<BulletMove>().ogParent = gameObject;
+    }
+
+    Transform getNewTarget()
+    {
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, range, goodLayer);
+
+        Transform closestEnemy = null;
+        float closestDistanceSqr = Mathf.Infinity;
+
+        foreach (Collider col in hitColliders)
+        {
+            Vector3 directionToTarget = col.transform.position - transform.position;
+            float dSqrToTarget = directionToTarget.sqrMagnitude;
+
+            if (dSqrToTarget < closestDistanceSqr)
+            {
+                closestDistanceSqr = dSqrToTarget;
+                closestEnemy = col.transform;
+            }
+        }
+
+        return closestEnemy;
+    }
+
+    void checkForComposters()
+    {
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, range, goodLayer);
+
+        foreach (Collider col in hitColliders)
+        {
+            if (col.gameObject.tag == "composter")
+            {
+                col.gameObject.GetComponent<ComposterLogic>().updateEffect(composterValue);
+            }
+        }
+    }
+
+    public void OnTriggerEnter(UnityEngine.Collider col)
+    {
+        if (col.gameObject.tag == "Bullet" && !col.gameObject.GetComponent<BulletMove>().attackPlayer)
+        {
+            health -= col.gameObject.GetComponent<BulletMove>().damage;
+            Destroy(col.gameObject);
+
+            checkForDeath();
+        }
+    }
+
+    public void checkForDeath()
+    {
+        if (health <= 0)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                GameData.Instance.resources[i] += resources[i];
+            }
+
+            GameData.Instance.money += money;
+            player.GetComponent<PlayerMovement>().updateInventory();
+            player.GetComponent<PlayerMovement>().updateColors();
+            checkForComposters();
+            Destroy(gameObject);
+        }
+    }
+}
