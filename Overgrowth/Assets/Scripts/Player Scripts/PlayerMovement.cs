@@ -33,11 +33,17 @@ public class PlayerMovement : MonoBehaviour
 
     // Hotbar and Building vars
     public int selected = 0;
-    public List<UnityEngine.UI.Image> hotbarIcons;
+    public List<GameObject> hotbarIcons;
+    public List<UnityEngine.UI.Image> hotbarIconsImages;
+    public List<UnityEngine.UI.Image> hotbarImages;
     public List<GameObject> placeables;
     public Camera mainCamera;
     public List<TextMeshProUGUI> inventoryText;
     public TextMeshProUGUI healthText;
+    public List<Sprite> colorSprs;
+
+    // Other UI
+    public Slider healthBar;
 
     // color stuff
     // public Color red = new Color(255, 119, 119);
@@ -115,6 +121,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         healthText.text = "Health: " + health;
+        healthBar.value = ((float)health)/50;
     }
 
     // ATTACKING FUNCTIONS
@@ -156,28 +163,32 @@ public class PlayerMovement : MonoBehaviour
     {
         if(Mouse.current.scroll.ReadValue().y > 0)
         {
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 0.5f);
+            hotbarIconsImages[selected].color = new Color(hotbarIconsImages[selected].color.r, hotbarIconsImages[selected].color.g, hotbarIconsImages[selected].color.b, 0.5f);
+            hotbarIcons[selected].transform.localScale = new Vector3(1, 1, 1);
             selected++;
 
-            if(selected > 3)
+            if(selected > 5)
             {
                 selected = 0;
             }
 
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 1);
+            hotbarIcons[selected].transform.localScale = new Vector3(1.25f, 1.25f, 1.25f);
+            hotbarIconsImages[selected].color = new Color(hotbarIconsImages[selected].color.r, hotbarIconsImages[selected].color.g, hotbarIconsImages[selected].color.b, 1);
         }
 
         if(Mouse.current.scroll.ReadValue().y < 0)
         {
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 0.5f);
+            hotbarIconsImages[selected].color = new Color(hotbarIconsImages[selected].color.r, hotbarIconsImages[selected].color.g, hotbarIconsImages[selected].color.b, 0.5f);
+            hotbarIcons[selected].transform.localScale = new Vector3(1, 1, 1);
             selected--;
 
             if(selected < 0)
             {
-                selected = 3;
+                selected = 5;
             }
 
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 1);
+            hotbarIcons[selected].transform.localScale = new Vector3(1.25f, 1.25f, 1.25f);
+            hotbarIconsImages[selected].color = new Color(hotbarIconsImages[selected].color.r, hotbarIconsImages[selected].color.g, hotbarIconsImages[selected].color.b, 1);
         }
     }
 
@@ -275,22 +286,26 @@ public class PlayerMovement : MonoBehaviour
                 if(on.placeable.cost[0] <= GameData.Instance.resources[0] && on.placeable.cost[2] <= GameData.Instance.resources[2] && on.placeable.cost[1] <= GameData.Instance.resources[1])
                 {
                     Debug.Log("had enough for turret");
-                    hotbarIcons[i].color = new Color(120f/255f, 255f/255f, 120f/255f, hotbarIcons[i].color.a);
+                    // hotbarIcons[i].color = new Color(120f/255f, 255f/255f, 120f/255f, hotbarIcons[i].color.a);
+                    hotbarIcons[i].GetComponent<Image>().sprite = colorSprs[1];
                 } else
                 {
                     Debug.Log("did not have enough for turret");
-                    hotbarIcons[i].color = new Color(255f/255f, 119f/255f, 119f/255f, hotbarIcons[i].color.a);
+                    hotbarIcons[i].GetComponent<Image>().sprite = colorSprs[0];
+                    // hotbarIcons[i].color = new Color(255f/255f, 119f/255f, 119f/255f, hotbarIcons[i].color.a);
                 }
             } else
             {
                 if(GameData.Instance.plantCount[on.placeable.cost[0]] > 0)
                 {
                     Debug.Log("had enough for plant");
-                    hotbarIcons[i].color = new Color(120f/255f, 255f/255f, 120f/255f, hotbarIcons[i].color.a);
+                    hotbarIcons[i].GetComponent<Image>().sprite = colorSprs[1];
+                    // hotbarIcons[i].color = new Color(120f/255f, 255f/255f, 120f/255f, hotbarIcons[i].color.a);
                 } else
                 {
                     Debug.Log("did not have enough for [;ant]");
-                    hotbarIcons[i].color = new Color(255f/255f, 119f/255f, 119f/255f, hotbarIcons[i].color.a);
+                    hotbarIcons[i].GetComponent<Image>().sprite = colorSprs[0];
+                    // hotbarIcons[i].color = new Color(255f/255f, 119f/255f, 119f/255f, hotbarIcons[i].color.a);
                 }
             }
         }
