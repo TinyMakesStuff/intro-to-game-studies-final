@@ -77,7 +77,7 @@ public class RoundManager : MonoBehaviour
         playerMovement.canBuild = false;
         playerMovement.canMove = false;
 
-        moneyText.text = "Gold: " + GameData.Instance.money;
+        moneyText.text = "" + GameData.Instance.money;
 
         for(int i = 0; i < images.Count; i++)
         {
@@ -199,7 +199,7 @@ public class RoundManager : MonoBehaviour
             }
         }
 
-        moneyText.text = "Gold: " + GameData.Instance.money;
+        moneyText.text = "" + GameData.Instance.money;
         playerMovement.updateInventory();
         playerMovement.updateColors();
     }

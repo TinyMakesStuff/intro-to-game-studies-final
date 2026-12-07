@@ -36,7 +36,7 @@ public class GameData : MonoBehaviour
 
         Instance = this;
 
-        DontDestroyOnLoad(gameObject);
+        // DontDestroyOnLoad(gameObject);
     }
 
     // Round management
