@@ -7,11 +7,13 @@ public class CreatDescription : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        Debug.Log("Setting active");
         description.SetActive(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        Debug.Log("Disabling");
         description.SetActive(false);
     }
 

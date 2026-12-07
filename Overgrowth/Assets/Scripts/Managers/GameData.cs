@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Stors all data for the game, some simple book keeping functions
 public class GameData : MonoBehaviour
@@ -25,6 +26,8 @@ public class GameData : MonoBehaviour
 
     public PlayerMovement player;
     public string season;
+
+    public bool inTutorial;
 
     private void Awake()
     {
