@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ModularEnemyLogic : MonoBehaviour
 {
@@ -8,34 +11,54 @@ public class ModularEnemyLogic : MonoBehaviour
     // Player variables
     public PlayerMovement pm;
     public GameObject player;
-
+    public GameObject seasonManager = null;
     // Enemy specific variables
     public Transform currentTarget;
-    public int health;
-    public int damage;
+    private int health;
+    private int damage;
     public float speed;
-    public float maxSpeed;
-    public int attackRange;
-    public bool canMove = true;
-    public bool canAttack;
-    public bool shoots;
-    public bool initialFlip;
-    public float attackTimer;
-    public float attackCooldown;
-    public float composterValue;
+    private float maxSpeed;
+    private int attackRange;
+    private bool canMove = true;
+    private bool canAttack;
+    private bool shoots;
+    public bool initialFlip; // not presetable
+    private float attackTimer;
+    private float attackCooldown;
+    private float composterValue;
 
-    public List<int> resources;
-    public int money;
+    private List<int> resources;
+    private int money;
 
-    public int range;
-    public LayerMask goodLayer;
-    public SpriteRenderer spriteRenderer;
-    public GameObject bullet;
+    private int range;
+    public LayerMask goodLayer; // not preset-able
+    public SpriteRenderer spriteRenderer; // not preset-able
+    private GameObject bullet; 
+    
+    private int lastSeason = -1; // Records last season: -1 indicates that the program has not done setup for the season
+    public List<Dictionary<string, object>> seasonPresets;
+    string[] presetableVariables = { 
+        "bullet", 
+        "range", 
+        "money", 
+        "resources", 
+        "composterValue", 
+        "attackCooldown", 
+        "attackTimer", 
+        "shoots", 
+        "canAttack", 
+        "canMove" , 
+        "attackRange" , 
+        "maxSpeed" , 
+        "speed", 
+        "damage" , 
+        "health" };
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.Find("PlayerSprite");
+        seasonManager = GameObject.Find("SeasonManager");
         currentTarget = player.transform;
     }
 
@@ -91,7 +114,37 @@ public class ModularEnemyLogic : MonoBehaviour
             }
         }
     }
+    private void OnValidate()
+    {
+        int seasonAmount;
+        if (seasonManager == null)
+        {
+            try
+            {
+                seasonManager = GameObject.Find("SeasonManager");
+            }
+            catch (Exception e)
+            {
+                seasonAmount = 4;
+                Debug.Log("Was unable to find SeasonManager in ModularEnemyLogic.OnValidate(), set seaonAmount to 4");
+            }
+        }
+        seasonAmount = seasonManager.GetComponent<SeasonManager>().seasonAmount;
+        if (seasonPresets.Count > seasonAmount)
+        {
+            while (seasonPresets.Count > seasonAmount && seasonPresets.Count > 0)
+            {
+                seasonPresets.RemoveAt(seasonPresets.Count - 1);
+            }
+        } else if (seasonPresets.Count < seasonAmount)
+        {
+            while (seasonPresets.Count < seasonAmount && seasonPresets.Count > 0)
+            {
+                seasonPresets.Add(InstantiateSeasonDictionary());
+            }
+        }
 
+    }
     void attack()
     {
         if (currentTarget.tag == "player")
@@ -203,5 +256,27 @@ public class ModularEnemyLogic : MonoBehaviour
             checkForComposters();
             Destroy(gameObject);
         }
+    }
+    private Dictionary<string, object> InstantiateSeasonDictionary()
+    {
+        Dictionary<string, object> returnDict = new Dictionary<string, object>();
+        foreach (string x in presetableVariables){
+            returnDict.Add(x, this.GetType().GetField(x, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic).GetValue(this));
+        }
+        return returnDict;
+    }
+    private void implementSeasonDictionary(Dictionary<string, object> dict)
+    {
+        foreach (string x in dict.Keys)
+        {
+            this.GetType().GetField(x, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic).SetValue(this, dict[x]);
+        }
+    }
+    //https://stackoverflow.com/questions/9801624/get-name-of-a-variable-or-parameter
+    //member name retriever is taken from a slack overflow post by olidev March 21 2012
+    public static string GetMemberName<T>(Expression<Func<T>> memberExpression)
+    {
+        MemberExpression expressionBody = (MemberExpression)memberExpression.Body;
+        return expressionBody.Member.Name;
     }
 }

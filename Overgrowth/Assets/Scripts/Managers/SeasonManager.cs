@@ -1,5 +1,9 @@
 using UnityEngine;
 
+//
+// IMPORTANT NOTE: name of SeasonManager object is key for operation with scripts
+//
+
 public class SeasonManager : MonoBehaviour
 {
     
@@ -14,6 +18,7 @@ public class SeasonManager : MonoBehaviour
      * I want to leave room for other presets just in case we want rounds to be more gradient.
      */
     private int currSeason = -1;
+    public int seasonAmount = 4;
     private void changeSeason(int season)
     {
         currSeason = season;
