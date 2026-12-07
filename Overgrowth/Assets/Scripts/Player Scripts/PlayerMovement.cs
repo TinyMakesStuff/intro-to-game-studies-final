@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     public List<TextMeshProUGUI> inventoryText;
     public TextMeshProUGUI healthText;
     public List<Sprite> colorSprs;
-
+    public PauseManager pauseManager;
     // Other UI
     public Slider healthBar;
 
@@ -115,9 +115,11 @@ public class PlayerMovement : MonoBehaviour
             place();
         }
 
-        if(health <= 0)
+        if(!GameData.Instance.lost && health <= 0)
         {
-            SceneManager.LoadScene(0);
+            // SceneManager.LoadScene(0);
+            pauseManager.loseGame();
+            GameData.Instance.lost = true;
         }
 
         // healthText.text = "Health: " + health;
@@ -278,9 +280,11 @@ public class PlayerMovement : MonoBehaviour
 
             Destroy(col.gameObject);
 
-            if(health <= 0)
+            if(!GameData.Instance.lost && health <= 0)
             {
-                SceneManager.LoadScene(0);
+                // SceneManager.LoadScene(0);
+                GameData.Instance.lost = true;
+                pauseManager.loseGame();
             }
         }
     }

@@ -28,6 +28,7 @@ public class GameData : MonoBehaviour
     public string season;
 
     public bool inTutorial;
+    public bool lost = false;
 
     private void Awake()
     {

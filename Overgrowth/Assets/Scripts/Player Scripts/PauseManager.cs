@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -13,11 +14,16 @@ public class PauseManager : MonoBehaviour
     // 2: plants
     public List<GameObject> panels;
     public List<GameObject> flowerIcons;
+    public List<Sprite> sillies;
     public List<TextMeshProUGUI> resourceText;
     public GameObject pausePanel;
+    public GameObject gmaeOverPanel;
     public GameObject background;
     public UnityEngine.UI.Image fade;
+    public UnityEngine.UI.Image mainPauseBG;
+    public UnityEngine.UI.Image gameOverBG;
     public TextMeshProUGUI roundText;
+    public TextMeshProUGUI gameOverText;
     public TutorialManager tutorialManager;
     public bool isPaused;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,7 +35,7 @@ public class PauseManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape) && !GameData.Instance.inTutorial)
+        if(Input.GetKeyDown(KeyCode.Escape) && !GameData.Instance.inTutorial && !GameData.Instance.lost)
         {
             if (!isPaused)
             {
@@ -71,6 +77,8 @@ public class PauseManager : MonoBehaviour
         buttonTabs[0].transform.SetAsLastSibling();
         buttonTabs[1].transform.SetSiblingIndex(1);
         buttonTabs[2].transform.SetSiblingIndex(1);
+
+        mainPauseBG.sprite = sillies[UnityEngine.Random.Range(0, sillies.Count)];
     }
 
     public void goToTurrets()
@@ -120,6 +128,22 @@ public class PauseManager : MonoBehaviour
         isPaused = false;
         GameData.Instance.inTutorial = true;
         tutorialManager.startTutorial();
+    }
+
+    public void loseGame()
+    {
+        Time.timeScale = 0;
+        gmaeOverPanel.SetActive(true);
+        gameOverText.text = "You Lose :(";
+        gameOverBG.sprite = sillies[UnityEngine.Random.Range(0, sillies.Count)];
+    }
+
+    public void winGame()
+    {
+        Time.timeScale = 0;
+        gmaeOverPanel.SetActive(true);
+        gameOverText.text = "You Win :D";
+        gameOverBG.sprite = sillies[UnityEngine.Random.Range(0, sillies.Count)];
     }
 
     public IEnumerator fadeOut(int dif)

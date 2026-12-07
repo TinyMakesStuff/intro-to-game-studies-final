@@ -37,6 +37,7 @@ public class RoundManager : MonoBehaviour
     public List<Sprite> resourceIcons;
     public List<Sprite> plantIcons;
     public GameObject inventoryPanel;
+    public PauseManager pauseManager;
 
 
     private void Awake()
@@ -122,11 +123,15 @@ public class RoundManager : MonoBehaviour
 
         if(roundOn >= 8)
         {
-            SceneManager.LoadScene(0);
+            // SceneManager.LoadScene(0);
+            pauseManager.winGame();
+            GameData.Instance.lost = true;
+        } else
+        {
+            clearEnemies();
+            goToShop();
         }
-        // TODO: Add code to end the game HERE
-        clearEnemies();
-        goToShop();
+        
     }
 
     public IEnumerator spawnBlobs()
