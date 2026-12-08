@@ -44,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
     public PauseManager pauseManager;
     // Other UI
     public Slider healthBar;
+    public Image damageVingette;
 
     // color stuff
     // public Color red = new Color(255, 119, 119);
@@ -124,6 +125,14 @@ public class PlayerMovement : MonoBehaviour
 
         // healthText.text = "Health: " + health;
         healthBar.value = ((float)health)/50;
+
+        //decrements damage vingette transparency 
+        if (damageVingette.GetComponent<Image>().color.a >= 0)
+        {
+            Color vingetteColor = damageVingette.GetComponent<Image>().color;
+            vingetteColor.a -= 0.1f;
+            damageVingette.GetComponent<Image>().color = vingetteColor;
+        }
     }
 
     // ATTACKING FUNCTIONS
@@ -270,7 +279,11 @@ public class PlayerMovement : MonoBehaviour
         {
             health -= col.gameObject.GetComponent<BulletMove>().damage;
 
-            if(hasThorns && col.gameObject.GetComponent<BulletMove>().ogParent != null)
+            Color vingetteColor = damageVingette.GetComponent<Image>().color;
+            vingetteColor.a = 1f;
+            damageVingette.GetComponent<Image>().color = vingetteColor;
+
+            if (hasThorns && col.gameObject.GetComponent<BulletMove>().ogParent != null)
             {
                 // this is disgusting, fix it later
                 col.gameObject.GetComponent<BulletMove>().ogParent.GetComponent<BasicEnemyLogic>().health -=  col.gameObject.GetComponent<BulletMove>().damage;
