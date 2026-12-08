@@ -37,6 +37,10 @@ public class RoundManager : MonoBehaviour
     public List<Sprite> resourceIcons;
     public List<Sprite> plantIcons;
     public GameObject inventoryPanel;
+    public Sprite soldOutSpr;
+    public List<GameObject> shopButtonObj;
+
+    [Header("Misc")]
     public PauseManager pauseManager;
 
 
@@ -78,6 +82,9 @@ public class RoundManager : MonoBehaviour
         playerMovement.canBuild = false;
         playerMovement.canMove = false;
 
+        shopButtonObj[0].SetActive(true);
+        shopButtonObj[1].SetActive(true);
+
         moneyText.text = "" + GameData.Instance.money;
 
         for(int i = 0; i < images.Count; i++)
@@ -88,7 +95,7 @@ public class RoundManager : MonoBehaviour
                 types[i] = "plant";
                 itemIndex[i] = Random.Range(0, plantInfo.Count);
                 amounts[i] = 1;
-                costs[i] = plantInfo[itemIndex[i]].cost;
+                costs[i] = plantInfo[itemIndex[i]].cost + (roundOn * 4);
 
                 buttonText[i].text = plantInfo[itemIndex[i]].plant + " - " + costs[i] + " gold";
                 playerMovement.updateInventory();
@@ -99,7 +106,7 @@ public class RoundManager : MonoBehaviour
                 types[i] = "resource";
                 itemIndex[i] = Random.Range(0, 3);
                 amounts[i] = Random.Range(1, 6);
-                costs[i] = amounts[i] * 2;
+                costs[i] = amounts[i] * 2 + (roundOn * 4);
 
                 buttonText[i].text = amounts[i] + " " + resourceNames[itemIndex[i]] + " - " + costs[i] + " gold";
                 playerMovement.updateInventory();
@@ -202,6 +209,9 @@ public class RoundManager : MonoBehaviour
             {
                 GameData.Instance.addToInventory(itemIndex[button], amounts[button]);
             }
+
+            images[button].sprite = soldOutSpr;
+            shopButtonObj[button].SetActive(false);
         }
 
         moneyText.text = "" + GameData.Instance.money;

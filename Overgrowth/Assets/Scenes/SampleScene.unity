@@ -2462,6 +2462,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3ba7c1d8b98cfc24c83a0ac7869803fa, type: 3}
   - {fileID: 21300000, guid: 5fce998e3bdbbab49ae4004d15ffc010, type: 3}
   inventoryPanel: {fileID: 0}
+  soldOutSpr: {fileID: 21300000, guid: 15b7d2fb3c79ea444b369911457f5cb4, type: 3}
+  shopButtonObj:
+  - {fileID: 1461548959}
+  - {fileID: 2009374940}
   pauseManager: {fileID: 1792359159}
 --- !u!4 &232529280
 Transform:
@@ -19940,7 +19944,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Held: Gain 1 speek
+  m_text: 'Held: Gain 1 speed
 
 
     Placed: Slows down enemies'
