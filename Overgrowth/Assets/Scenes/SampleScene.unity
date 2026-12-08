@@ -17111,7 +17111,7 @@ Transform:
   m_GameObject: {fileID: 1561144337}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.84, y: -1.47, z: 0}
+  m_LocalPosition: {x: 0.84, y: -0.4, z: 0}
   m_LocalScale: {x: 0.17962039, y: 0.17962039, z: 0.17962039}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17201,6 +17201,7 @@ MonoBehaviour:
   - {fileID: 1963101951}
   - {fileID: 583733422}
   - {fileID: 2032911432}
+  grassExplosion: {fileID: 5717664305338838639, guid: 560adf9d5ce9adf43992bd48d0b4bcd6, type: 3}
 --- !u!23 &1561144341
 MeshRenderer:
   m_ObjectHideFlags: 0

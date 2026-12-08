@@ -48,7 +48,8 @@ public class PlayerMovement : MonoBehaviour
     public Image damageVingette;
 
     public List<TextMeshProUGUI> turretCostText;
-
+    [SerializeField]
+    public ParticleSystem grassExplosion;
     // color stuff
     // public Color red = new Color(255, 119, 119);
     // public Color green = new Color(120, 255, 120);
@@ -278,6 +279,9 @@ public class PlayerMovement : MonoBehaviour
                             }
 
                             turretCostText[selected].text = "- " + on.cost[0] + " wood \n- " + on.cost[1] + " petals \n- " + on.cost[2] + " thorns";
+                            
+                            ParticleSystem explosion = GameObject.Instantiate(grassExplosion);
+                            explosion.transform.position = new Vector3(position.x, 1, position.z);
                         }
                     } else
                     {
@@ -289,9 +293,11 @@ public class PlayerMovement : MonoBehaviour
                             GameData.Instance.removePlant(pd.index, pd);
                             GameObject newPlant = GameObject.Instantiate(placeables[selected]);
                             newPlant.transform.position = new Vector3(position.x, 1, position.z);
+
+                            ParticleSystem explosion = GameObject.Instantiate(grassExplosion);
+                            explosion.transform.position = new Vector3(position.x, 1, position.z);
                         }
                     }
-
                     updateInventory();
                     updateColors();
                 }
