@@ -44,7 +44,11 @@ public class PlayerMovement : MonoBehaviour
     public PauseManager pauseManager;
     // Other UI
     public Slider healthBar;
+
     public Image damageVingette;
+
+    public List<TextMeshProUGUI> turretCostText;
+
 
     // color stuff
     // public Color red = new Color(255, 119, 119);
@@ -53,9 +57,25 @@ public class PlayerMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        for(int i = 0; i < placeables.Count; i++)
+        {
+            if(placeables[i].GetComponent<PlaceableWrapper>().placeable.type == "turret")
+            {
+                for(int j = 0; j < 3; j++)
+                {
+                    placeables[i].GetComponent<PlaceableWrapper>().placeable.cost[j] = placeables[i].GetComponent<PlaceableWrapper>().placeable.originalCost[j];
+                }
+            }
+        }
+
+        for(int i = 0; i < 3; i++)
+        {
+            turretCostText[i].text = "- " + placeables[i].GetComponent<PlaceableWrapper>().placeable.cost[0] + " wood \n- " + placeables[i].GetComponent<PlaceableWrapper>().placeable.cost[1] + " petals \n- " + placeables[i].GetComponent<PlaceableWrapper>().placeable.cost[2] + " thorns";
+        }
+
         GameData.Instance.startGame();
         // GameData.Instance.addPlant(0, placeables[2].GetComponent<PlaceableWrapper>().plantData);
-        GameData.Instance.addPlant(1, placeables[3].GetComponent<PlaceableWrapper>().plantData);
+        // GameData.Instance.addPlant(1, placeables[3].GetComponent<PlaceableWrapper>().plantData);
         RoundManager.Instance.startRound();
         updateInventory();
         updateColors();
@@ -252,6 +272,13 @@ public class PlayerMovement : MonoBehaviour
 
                             GameObject newTurret = GameObject.Instantiate(placeables[selected]);
                             newTurret.transform.position = new Vector3(position.x, 1, position.z);
+
+                            for(int i = 0; i < 3; i++)
+                            {
+                                on.cost[i]++;
+                            }
+
+                            turretCostText[selected].text = "- " + on.cost[0] + " wood \n- " + on.cost[1] + " petals \n- " + on.cost[2] + " thorns";
                         }
                     } else
                     {

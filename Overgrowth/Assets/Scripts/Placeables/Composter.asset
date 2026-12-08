@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Composter
   m_EditorClassIdentifier: 
   type: turret
-  cost: 060000000300000000000000
-  health: 20
+  cost: 070000000400000001000000
+  originalCost: 060000000300000000000000
+  health: 30
