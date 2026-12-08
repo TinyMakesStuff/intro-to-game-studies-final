@@ -39,6 +39,8 @@ public class RoundManager : MonoBehaviour
     public GameObject inventoryPanel;
     public Sprite soldOutSpr;
     public List<GameObject> shopButtonObj;
+    public int rerollCost;
+    public TextMeshProUGUI rerollText;
 
     [Header("Misc")]
     public PauseManager pauseManager;
@@ -136,6 +138,9 @@ public class RoundManager : MonoBehaviour
         } else
         {
             clearEnemies();
+
+            rerollCost = 10;
+            rerollText.text = "Reroll - " + rerollCost + " gold";
             goToShop();
         }
         
@@ -194,6 +199,18 @@ public class RoundManager : MonoBehaviour
         shopPanel.SetActive(false);
         // inventoryPanel.SetActive(true);
         startRound();
+    }
+
+    public void reroll()
+    {
+        if(GameData.Instance.money >= rerollCost)
+        {
+            GameData.Instance.money -= rerollCost;
+            rerollCost += 10;
+            rerollText.text = "Reroll - " + rerollCost + " gold";
+            moneyText.text = "" + GameData.Instance.money;
+            goToShop();
+        }
     }
 
     public void buyItem(int button)
