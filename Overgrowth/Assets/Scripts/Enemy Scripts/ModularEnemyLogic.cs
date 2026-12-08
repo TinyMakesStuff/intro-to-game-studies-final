@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -37,6 +38,9 @@ public class ModularEnemyLogic : MonoBehaviour
     
     private int lastSeason = -1; // Records last season: -1 indicates that the program has not done setup for the season
     public List<Dictionary<string, object>> seasonPresets;
+    
+    public List<Dictionary<string, int>> testDict =new List<Dictionary<string, int>>{ new Dictionary<string, int> { { "My number", 0 } } , new Dictionary<string, int> { { "My number but + 1", 0 } } };
+    public List<int> testInt = new List<int> {1, 2, 3,4};
     string[] presetableVariables = { 
         "bullet", 
         "range", 
@@ -53,12 +57,17 @@ public class ModularEnemyLogic : MonoBehaviour
         "speed", 
         "damage" , 
         "health" };
+    public int seasonAmount;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.Find("PlayerSprite");
         seasonManager = GameObject.Find("SeasonManager");
+        if (seasonManager.GetComponent<SeasonManager>().seasonAmount != seasonAmount)
+        {
+            throw new Exception("ModularEnemyLogic has mismatched seasonAmount compared with SeasonManager");
+        }
         currentTarget = player.transform;
     }
 
@@ -116,20 +125,8 @@ public class ModularEnemyLogic : MonoBehaviour
     }
     private void OnValidate()
     {
-        int seasonAmount;
-        if (seasonManager == null)
-        {
-            try
-            {
-                seasonManager = GameObject.Find("SeasonManager");
-            }
-            catch (Exception e)
-            {
-                seasonAmount = 4;
-                Debug.Log("Was unable to find SeasonManager in ModularEnemyLogic.OnValidate(), set seaonAmount to 4");
-            }
-        }
-        seasonAmount = seasonManager.GetComponent<SeasonManager>().seasonAmount;
+        testDict.ElementAt(0)["My number"] = seasonAmount;
+        testDict.ElementAt(0)["My number but + 1"] = seasonAmount + 1;
         if (seasonPresets.Count > seasonAmount)
         {
             while (seasonPresets.Count > seasonAmount && seasonPresets.Count > 0)
