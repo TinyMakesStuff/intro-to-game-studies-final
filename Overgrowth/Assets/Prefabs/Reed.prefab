@@ -225,9 +225,9 @@ MonoBehaviour:
   shoots: 0
   initialFlip: 1
   attackTimer: 0
-  attackCooldown: 3
-  composterValue: 0.5
-  resources: 000000000200000001000000
+  attackCooldown: 2
+  composterValue: 0.05
+  resources: 010000000200000001000000
   money: 3
   range: 15
   goodLayer:
@@ -275,7 +275,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0

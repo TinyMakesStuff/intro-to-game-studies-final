@@ -215,20 +215,20 @@ MonoBehaviour:
   pm: {fileID: 0}
   player: {fileID: 0}
   currentTarget: {fileID: 0}
-  health: 8
-  damage: 5
-  speed: 3
-  maxSpeed: 3
+  health: 100
+  damage: 3
+  speed: 4
+  maxSpeed: 4
   attackRange: 2
   canMove: 1
   canAttack: 0
   shoots: 0
   initialFlip: 1
   attackTimer: 0
-  attackCooldown: 3
-  composterValue: 0.5
-  resources: 000000000200000001000000
-  money: 3
+  attackCooldown: 2
+  composterValue: 1
+  resources: 020000000200000001000000
+  money: 5
   range: 15
   goodLayer:
     serializedVersion: 2
@@ -275,7 +275,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0

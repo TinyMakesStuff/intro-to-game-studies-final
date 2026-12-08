@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: GunTurret
   m_EditorClassIdentifier: 
   type: turret
-  cost: 050000000300000004000000
-  originalCost: 050000000300000004000000
-  health: 30
+  cost: 100000000e0000000f000000
+  originalCost: 060000000400000004000000
+  health: 20

@@ -16,6 +16,8 @@ public class PauseManager : MonoBehaviour
     public List<GameObject> flowerIcons;
     public List<Sprite> sillies;
     public List<TextMeshProUGUI> resourceText;
+    public List<TextMeshProUGUI> turretResourceText;
+    public List<Placeable> turretPlace;
     public GameObject pausePanel;
     public GameObject gmaeOverPanel;
     public GameObject background;
@@ -90,6 +92,15 @@ public class PauseManager : MonoBehaviour
         buttonTabs[0].transform.SetSiblingIndex(1);
         buttonTabs[1].transform.SetAsLastSibling();
         buttonTabs[2].transform.SetSiblingIndex(1);
+
+        for(int i = 0; i < 3; i++)
+        {
+            Placeable on = turretPlace[i];
+
+            turretResourceText[0 + 3*i].text = "" + on.cost[0];
+            turretResourceText[1 + 3*i].text = "" + on.cost[1];
+            turretResourceText[2 + 3*i].text = "" + on.cost[2];
+        }
     }
 
     public void goToPanlts()

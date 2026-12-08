@@ -89,7 +89,7 @@ public class GunTurretLogic : MonoBehaviour
         newBullet.transform.position = transform.position;
 
         newBullet.GetComponent<BulletMove>().target = target;
-        newBullet.GetComponent<BulletMove>().life = 1f;
+        newBullet.GetComponent<BulletMove>().life = 0.5f;
         newBullet.GetComponent<BulletMove>().damage = damage;
     }
 }
