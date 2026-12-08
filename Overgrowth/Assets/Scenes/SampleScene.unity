@@ -7269,9 +7269,9 @@ MonoBehaviour:
 
     - 5 Wood
 
-    - 0 Thorns
+    - 3 Petals
 
-    - 3 Petals'
+    - 0 Thorns'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -11674,9 +11674,9 @@ MonoBehaviour:
     -
     6 Wood
 
-    - 0 Thorns
+    - 3 Petal
 
-    - 3 Petal'
+    - 0 Thorns'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -20125,10 +20125,12 @@ MonoBehaviour:
 
     - 5 Wood
 
-    - 4
-    Thorns
+    - 3
+    Petal
 
-    - 3 Petal'
+    - 4 Thorns
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
