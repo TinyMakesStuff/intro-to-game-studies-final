@@ -1849,8 +1849,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.042868886, y: 0.048602406, z: 0.021682987}
-  m_Center: {x: -0.0005957093, y: 0.0012703703, z: 0.00084149174}
+  m_Size: {x: 0.026755247, y: 0.02118108, z: 0.021682987}
+  m_Center: {x: 0.00075714424, y: 0.0017543242, z: 0.00084149186}
 --- !u!1 &149096448
 GameObject:
   m_ObjectHideFlags: 0
@@ -3333,7 +3333,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Composter
+  m_text: Kill-poster
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -9033,8 +9033,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.032191586, y: 0.035980172, z: 0.047720455}
-  m_Center: {x: -0.0047002933, y: 0.0032190348, z: 0.01830445}
+  m_Size: {x: 0.008710441, y: 0.011929151, z: 0.047720455}
+  m_Center: {x: -0.00020072461, y: -0.0002740103, z: 0.01830445}
 --- !u!1 &786436377
 GameObject:
   m_ObjectHideFlags: 0
@@ -13318,8 +13318,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.035143513, y: 0.036597203, z: 0.021682987}
-  m_Center: {x: 0.00061833166, y: -0.00019757109, z: 0.00084149296}
+  m_Size: {x: 0.023694236, y: 0.019610582, z: 0.021682987}
+  m_Center: {x: 0.000977817, y: -0.00045967512, z: 0.0008414929}
 --- !u!1 &1189667569
 GameObject:
   m_ObjectHideFlags: 0
@@ -22891,7 +22891,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gun Turret
+  m_text: Irrigator-MK1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -22918,8 +22918,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 34.09
+  m_fontSizeBase: 34.09
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

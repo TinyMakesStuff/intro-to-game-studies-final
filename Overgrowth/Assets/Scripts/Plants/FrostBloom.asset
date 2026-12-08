@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FrostBloom
   m_EditorClassIdentifier: 
   index: 2
-  plant: Frost Bloom
+  plant: Shiver Bloom
   effect: slow
   effectAmount: 5
   cost: 20
