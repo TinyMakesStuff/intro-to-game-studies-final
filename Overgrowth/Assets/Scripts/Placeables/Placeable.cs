@@ -8,6 +8,5 @@ public class Placeable : ScriptableObject
     // Main variables
     public string type;
     public List<int> cost;
-    public List<int> originalCost;
     public int health;
 }

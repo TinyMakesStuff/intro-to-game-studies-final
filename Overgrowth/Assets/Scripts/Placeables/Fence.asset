@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: turret
   cost: 0a0000000000000000000000
-  originalCost: 0a0000000000000000000000
-  health: 40
+  health: 20
