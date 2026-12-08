@@ -125,5 +125,5 @@ MonoBehaviour:
   target: {fileID: 0}
   life: 0
   damage: 2
-  speed: 15
+  speed: 20
   attackPlayer: 0

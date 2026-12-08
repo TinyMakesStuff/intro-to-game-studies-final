@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Fence
   m_EditorClassIdentifier: 
   type: turret
-  cost: 0a0000000000000000000000
-  originalCost: 0a0000000000000000000000
+  cost: 110000000b0000000b000000
+  originalCost: 060000000000000000000000
   health: 40

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AttackPlant
   m_EditorClassIdentifier: 
   index: 0
-  plant: Attack Plant
+  plant: Wrath Blossom
   effect: attack
   effectAmount: 1
   cost: 10

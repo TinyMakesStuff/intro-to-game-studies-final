@@ -115,6 +115,8 @@ public class BasicEnemyLogic : MonoBehaviour
             if(currentTarget.GetComponent<PlaceableWrapper>().hasThorns)
             {
                 health -= damage;
+
+                checkForDeath();
             }
 
             if(currentTarget.gameObject.GetComponent<PlaceableWrapper>().health <= 0)
@@ -193,6 +195,7 @@ public class BasicEnemyLogic : MonoBehaviour
     {
         if(col.gameObject.tag == "Bullet" && !col.gameObject.GetComponent<BulletMove>().attackPlayer)
         {
+            Debug.Log("" + col.gameObject.GetComponent<BulletMove>().damage);
             health -= col.gameObject.GetComponent<BulletMove>().damage;
             Destroy(col.gameObject);
 
@@ -204,6 +207,7 @@ public class BasicEnemyLogic : MonoBehaviour
     {
         if(health <= 0)
         {
+            Debug.Log("Died " + health);
             for(int i = 0; i < 3; i++)
             {
                 GameData.Instance.resources[i] += resources[i];
