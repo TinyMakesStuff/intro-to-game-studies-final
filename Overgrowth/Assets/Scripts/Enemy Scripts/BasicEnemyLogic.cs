@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BasicEnemyLogic : MonoBehaviour
 {
@@ -31,12 +32,15 @@ public class BasicEnemyLogic : MonoBehaviour
     public LayerMask goodLayer;
     public SpriteRenderer spriteRenderer;
     public GameObject bullet;
-    
+    public Image damageVingette;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.Find("PlayerSprite");
         currentTarget = player.transform;
+        
+        damageVingette = GameObject.Find("GameManager").GetComponent<GameData>().damageVingette;
     }
 
     // Update is called once per frame
@@ -94,7 +98,11 @@ public class BasicEnemyLogic : MonoBehaviour
         {
             player.GetComponent<PlayerMovement>().health -= damage;
 
-            if(player.GetComponent<PlayerMovement>().hasThorns)
+            Color vingetteColor = damageVingette.GetComponent<Image>().color;
+            vingetteColor.a = 1f;
+            damageVingette.GetComponent<Image>().color = vingetteColor;
+            
+            if (player.GetComponent<PlayerMovement>().hasThorns)
             {
                 health -= damage;
 

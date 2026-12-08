@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 // Stors all data for the game, some simple book keeping functions
 public class GameData : MonoBehaviour
@@ -29,6 +30,9 @@ public class GameData : MonoBehaviour
 
     public bool inTutorial;
     public bool lost = false;
+    
+    // so that game objects can find the DamageVingette easier
+    public Image damageVingette;
 
     private void Awake()
     {

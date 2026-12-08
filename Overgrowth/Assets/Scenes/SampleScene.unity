@@ -1750,6 +1750,7 @@ GameObject:
   - component: {fileID: 134624894}
   - component: {fileID: 134624896}
   - component: {fileID: 134624895}
+  - component: {fileID: 134624897}
   m_Layer: 5
   m_Name: 'Damage Vingette '
   m_TagString: Untagged
@@ -1814,6 +1815,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 134624893}
   m_CullTransparentMesh: 1
+--- !u!225 &134624897
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134624893}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &136268981
 GameObject:
   m_ObjectHideFlags: 0
@@ -16775,6 +16788,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a37503dc8c413b0489b9b0ebd96c9021, type: 3}
   pauseManager: {fileID: 1792359159}
   healthBar: {fileID: 264090497}
+  damageVingette: {fileID: 134624895}
 --- !u!23 &1561144341
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18932,6 +18946,7 @@ MonoBehaviour:
   season: 
   inTutorial: 0
   lost: 0
+  damageVingette: {fileID: 134624895}
 --- !u!4 &1792359158
 Transform:
   m_ObjectHideFlags: 0
