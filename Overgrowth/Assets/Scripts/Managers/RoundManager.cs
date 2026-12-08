@@ -139,7 +139,7 @@ public class RoundManager : MonoBehaviour
         {
             clearEnemies();
 
-            rerollCost = 10;
+            rerollCost = 10 + (1 * (roundOn - 1));
             rerollText.text = "Reroll - " + rerollCost + " gold";
             goToShop();
         }
@@ -206,7 +206,7 @@ public class RoundManager : MonoBehaviour
         if(GameData.Instance.money >= rerollCost)
         {
             GameData.Instance.money -= rerollCost;
-            rerollCost += 10;
+            rerollCost += 10 + (1 * (roundOn - 1));
             rerollText.text = "Reroll - " + rerollCost + " gold";
             moneyText.text = "" + GameData.Instance.money;
             goToShop();
