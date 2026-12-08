@@ -46,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
     public Slider healthBar;
 
     public Image damageVingette;
-
+    public float damageVingetteDecrement;
     public List<TextMeshProUGUI> turretCostText;
     [SerializeField]
     public GameObject grassExplosion;
@@ -147,10 +147,10 @@ public class PlayerMovement : MonoBehaviour
         healthBar.value = ((float)health)/50;
 
         //decrements damage vingette transparency 
-        if (damageVingette.GetComponent<Image>().color.a >= 0)
+        if (damageVingette.GetComponent<Image>().color.a > 0)
         {
             Color vingetteColor = damageVingette.GetComponent<Image>().color;
-            vingetteColor.a -= 0.1f;
+            vingetteColor.a -= damageVingetteDecrement;
             damageVingette.GetComponent<Image>().color = vingetteColor;
         }
     }
@@ -299,8 +299,8 @@ public class PlayerMovement : MonoBehaviour
                         }
                     }
                     //testing
-                    //GameObject eexplosion = GameObject.Instantiate(grassExplosion);
-                    //eexplosion.transform.position = new Vector3(position.x, 1, position.z);
+                    GameObject eexplosion = GameObject.Instantiate(grassExplosion);
+                    eexplosion.transform.position = new Vector3(position.x, 1, position.z);
                     //
                     updateInventory();
                     updateColors();
