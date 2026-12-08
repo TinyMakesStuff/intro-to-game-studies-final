@@ -299,8 +299,8 @@ public class PlayerMovement : MonoBehaviour
                         }
                     }
                     //testing
-                    GameObject eexplosion = GameObject.Instantiate(grassExplosion);
-                    eexplosion.transform.position = new Vector3(position.x, 1, position.z);
+                    //GameObject eexplosion = GameObject.Instantiate(grassExplosion);
+                    //eexplosion.transform.position = new Vector3(position.x, 1, position.z);
                     //
                     updateInventory();
                     updateColors();
